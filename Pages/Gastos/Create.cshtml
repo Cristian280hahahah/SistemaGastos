@@ -1,0 +1,53 @@
+﻿@page
+@model SistemaGastos.Pages.Gastos.CreateModel
+
+        @{
+        ViewData["Title"] = "Create";
+        }
+        
+        <h1>Create</h1>
+        
+    <h4>Gasto</h4>
+    <hr />
+    <div class="row">
+    <div class="col-md-4">
+    <form method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Gasto.Descripcion" class="control-label"></label>
+                <input asp-for="Gasto.Descripcion" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Gasto.Descripcion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Gasto.Monto" class="control-label"></label>
+                <input asp-for="Gasto.Monto" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Gasto.Monto" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Gasto.Fecha" class="control-label"></label>
+                <input asp-for="Gasto.Fecha" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Gasto.Fecha" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <span class="text-danger">*</span>
+                <label asp-for="Gasto.TipoCategoria" class="control-label"></label>
+                <input asp-for="Gasto.TipoCategoria" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Gasto.TipoCategoria" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
