@@ -19,11 +19,20 @@ namespace SistemaGastos.Pages.Gastos
             _context = context;
         }
 
-        public IList<Gasto> Gasto { get;set; } = default!;
+        public IList<Gasto> Gasto { get; set; } = default!;
+
+        // Propiedad para guardar el total
+        public decimal TotalGastos { get; set; }
 
         public async Task OnGetAsync()
         {
-            Gasto = await _context.Gastos.ToListAsync();
+            // Trae los gastos ordenados por fecha (del más nuevo al más viejo)
+            Gasto = await _context.Gastos
+                                  .OrderByDescending(g => g.Fecha)
+                                  .ToListAsync();
+
+            // Calcula la suma total de los montos
+            TotalGastos = Gasto.Sum(g => g.Monto);
         }
     }
 }
